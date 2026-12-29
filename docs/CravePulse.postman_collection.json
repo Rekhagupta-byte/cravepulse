@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "CravePulse API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Food Ordering and Delivery Platform REST API"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Customer\",\n  \"email\": \"demo@cravepulse.local\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password123\",\n  \"role\": \"CUSTOMER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@cravepulse.local\",\n  \"password\": \"Password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Current User (/me)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "Restaurants & Menu",
+      "item": [
+        {
+          "name": "Browse Restaurants",
+          "request": { "method": "GET", "url": "{{baseUrl}}/restaurants?page=0&size=10" }
+        },
+        {
+          "name": "Get Restaurant Menu",
+          "request": { "method": "GET", "url": "{{baseUrl}}/restaurants/1/menu" }
+        }
+      ]
+    },
+    {
+      "name": "Cart & Orders",
+      "item": [
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/cart/items",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"menuItemId\": 1,\n  \"quantity\": 2,\n  \"clearExisting\": false\n}" }
+          }
+        },
+        {
+          "name": "Place Order (COD)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"addressId\": 1,\n  \"paymentMethod\": \"COD\",\n  \"idempotencyKey\": \"postman-order-1\"\n}" }
+          }
+        },
+        {
+          "name": "List My Orders",
+          "request": { "method": "GET", "url": "{{baseUrl}}/orders" }
+        }
+      ]
+    },
+    {
+      "name": "Owner, Delivery & Admin",
+      "item": [
+        {
+          "name": "Owner Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/owner/orders/1/status",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACCEPTED\"\n}" }
+          }
+        },
+        {
+          "name": "Delivery Accept Order",
+          "request": { "method": "POST", "url": "{{baseUrl}}/delivery/orders/1/accept" }
+        },
+        {
+          "name": "Admin Dashboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard" }
+        }
+      ]
+    }
+  ]
+}
